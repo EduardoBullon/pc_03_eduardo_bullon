@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 
 void main() {
   runApp(const TaskManagerApp());
@@ -9,59 +9,13 @@ class TaskManagerApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final base = ThemeData.light();
-    final primary = const Color(0xFF1F6FEB);
-    final accent = const Color(0xFF0A74FF);
-    return MaterialApp(
+    return CupertinoApp(
       title: 'Gestor de Tareas',
       debugShowCheckedModeBanner: false,
-      theme: base.copyWith(
-        colorScheme: base.colorScheme.copyWith(
-          primary: primary,
-          secondary: accent,
-        ),
-        scaffoldBackgroundColor: const Color(0xFFF7F9FC),
-        appBarTheme: AppBarTheme(
-          backgroundColor: primary.withOpacity(0.06),
-          foregroundColor: Colors.black87,
-          elevation: 1,
-          titleTextStyle: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-            color: Colors.black87,
-          ),
-          iconTheme: const IconThemeData(color: Colors.black54),
-        ),
-        elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: primary,
-            foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-            elevation: 2,
-          ),
-        ),
-        inputDecorationTheme: InputDecorationTheme(
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide: BorderSide.none,
-          ),
-          filled: true,
-          fillColor: Colors.white,
-          contentPadding: const EdgeInsets.symmetric(
-            vertical: 14,
-            horizontal: 12,
-          ),
-        ),
-        cardTheme: CardThemeData(
-          elevation: 2,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-          ),
-          margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-        ),
+      theme: const CupertinoThemeData(
+        brightness: Brightness.light,
+        primaryColor: CupertinoColors.activeBlue,
+        scaffoldBackgroundColor: Color(0xFFF2F2F7),
       ),
       initialRoute: '/',
       routes: {
@@ -75,207 +29,151 @@ class TaskManagerApp extends StatelessWidget {
   }
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) => const TaskManagerApp();
-}
-
 class EntryScreen extends StatelessWidget {
   const EntryScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFFF7F9FC), Color(0xFFE8F2FF), Color(0xFFF0F6FF)],
-          ),
-        ),
-        child: SafeArea(
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0),
-              child: Card(
-                elevation: 12,
-                shadowColor: Colors.black26,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    gradient: const LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [Colors.white, Color(0xFFFAFBFC)],
+    return CupertinoPageScaffold(
+      child: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(32.0),
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.all(Radius.circular(16)),
+                color: CupertinoColors.white,
+                boxShadow: [
+                  BoxShadow(
+                    color: CupertinoColors.systemGrey.withOpacity(0.1),
+                    blurRadius: 10,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              padding: const EdgeInsets.all(40.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: CupertinoColors.systemBlue,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Icon(
+                      CupertinoIcons.checkmark_alt_circle_fill,
+                      color: CupertinoColors.white,
+                      size: 56,
                     ),
                   ),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 32.0,
-                    vertical: 40.0,
+                  const SizedBox(height: 24),
+                  const Text(
+                    'Gestor de Tareas',
+                    style: TextStyle(
+                      fontSize: 32,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.5,
+                      color: CupertinoColors.black,
+                    ),
                   ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Organiza tu día de manera inteligente\ny mantén el control de tus objetivos',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 15,
+                      color: CupertinoColors.secondaryLabel,
+                      height: 1.3,
+                    ),
+                  ),
+                  const SizedBox(height: 32),
+                  SizedBox(
+                    width: double.infinity,
+                    child: CupertinoButton.filled(
+                      borderRadius: BorderRadius.circular(12),
+                      onPressed: () => Navigator.pushNamed(context, '/menu'),
+                      child: const Text(
+                        'Entrar',
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Container(
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFF1F6FEB), Color(0xFF0A74FF)],
-                          ),
-                          borderRadius: BorderRadius.circular(16),
-                          boxShadow: [
-                            BoxShadow(
-                              color: const Color(0xFF1F6FEB).withOpacity(0.3),
-                              blurRadius: 12,
-                              offset: const Offset(0, 4),
+                          color: CupertinoColors.systemGrey6,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              CupertinoIcons.lock_shield_fill,
+                              size: 14,
+                              color: CupertinoColors.secondaryLabel,
+                            ),
+                            SizedBox(width: 4),
+                            Text(
+                              'Seguro',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: CupertinoColors.secondaryLabel,
+                              ),
                             ),
                           ],
                         ),
-                        child: const Icon(
-                          Icons.task_alt,
-                          color: Colors.white,
-                          size: 40,
-                        ),
                       ),
-                      const SizedBox(height: 24),
-                      const Text(
-                        'Gestor de Tareas',
-                        style: TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.w800,
-                          color: Color(0xFF12263A),
-                          letterSpacing: -0.5,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      const Text(
-                        'Organiza tu día de manera inteligente\ny mantén el control de tus objetivos',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Colors.black54,
-                          height: 1.4,
-                        ),
-                      ),
-                      const SizedBox(height: 32),
+                      const SizedBox(width: 12),
                       Container(
-                        width: double.infinity,
-                        height: 56,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFF1F6FEB), Color(0xFF0A74FF)],
-                          ),
-                          borderRadius: BorderRadius.circular(12),
-                          boxShadow: [
-                            BoxShadow(
-                              color: const Color(0xFF1F6FEB).withOpacity(0.4),
-                              blurRadius: 8,
-                              offset: const Offset(0, 4),
+                          color: CupertinoColors.systemGrey6,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              CupertinoIcons.bolt_fill,
+                              size: 14,
+                              color: CupertinoColors.secondaryLabel,
+                            ),
+                            SizedBox(width: 4),
+                            Text(
+                              'Rápido',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: CupertinoColors.secondaryLabel,
+                              ),
                             ),
                           ],
-                        ),
-                        child: ElevatedButton.icon(
-                          onPressed: () =>
-                              Navigator.pushNamed(context, '/menu'),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.transparent,
-                            shadowColor: Colors.transparent,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          icon: const Icon(Icons.login, color: Colors.white),
-                          label: const Text(
-                            'Entrar',
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 6,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.grey.shade100,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: const [
-                                Icon(
-                                  Icons.security,
-                                  size: 16,
-                                  color: Colors.black54,
-                                ),
-                                SizedBox(width: 4),
-                                Text(
-                                  'Seguro',
-                                  style: TextStyle(
-                                    color: Colors.black54,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 6,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.grey.shade100,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: const [
-                                Icon(
-                                  Icons.speed,
-                                  size: 16,
-                                  color: Colors.black54,
-                                ),
-                                SizedBox(width: 4),
-                                Text(
-                                  'Rápido',
-                                  style: TextStyle(
-                                    color: Colors.black54,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        'Hecho por Eduardo Bullón',
-                        style: TextStyle(
-                          color: Colors.black38,
-                          fontSize: 12,
-                          fontStyle: FontStyle.italic,
                         ),
                       ),
                     ],
                   ),
-                ),
+                  const SizedBox(height: 20),
+                  const Text(
+                    'Hecho por Eduardo Bullón',
+                    style: TextStyle(
+                      color: CupertinoColors.tertiaryLabel,
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -305,234 +203,94 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFFF7F9FC), Color(0xFFE8F2FF), Color(0xFFF0F6FF)],
-          ),
+    return CupertinoPageScaffold(
+      navigationBar: CupertinoNavigationBar(
+        backgroundColor: CupertinoColors.systemBackground,
+        border: null,
+        leading: CupertinoNavigationBarBackButton(
+          onPressed: () => Navigator.pop(context),
         ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.8),
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: IconButton(
-                        icon: const Icon(
-                          Icons.arrow_back,
-                          color: Color(0xFF12263A),
-                        ),
-                        onPressed: () => Navigator.pop(context),
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    const Text(
-                      'Registro de Usuario',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF12263A),
-                      ),
-                    ),
-                  ],
+        middle: const Text('Registro de Usuario'),
+      ),
+      child: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(16.0),
+          children: [
+            const SizedBox(height: 20),
+            Center(
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: CupertinoColors.systemBlue,
+                  borderRadius: BorderRadius.circular(16),
                 ),
-                const SizedBox(height: 24),
-                Expanded(
-                  child: Card(
-                    elevation: 12,
-                    shadowColor: Colors.black26,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        gradient: const LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [Colors.white, Color(0xFFFAFBFC)],
-                        ),
-                      ),
-                      padding: const EdgeInsets.all(24.0),
-                      child: Column(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [Color(0xFF1F6FEB), Color(0xFF0A74FF)],
-                              ),
-                              borderRadius: BorderRadius.circular(12),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: const Color(
-                                    0xFF1F6FEB,
-                                  ).withOpacity(0.3),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            child: const Icon(
-                              Icons.person_add,
-                              color: Colors.white,
-                              size: 28,
-                            ),
-                          ),
-                          const SizedBox(height: 24),
-                          Container(
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(12),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.05),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
-                            ),
-                            child: TextField(
-                              controller: _nameController,
-                              decoration: InputDecoration(
-                                labelText: 'Nombre',
-                                prefixIcon: Container(
-                                  margin: const EdgeInsets.all(8),
-                                  decoration: BoxDecoration(
-                                    color: const Color(
-                                      0xFF1F6FEB,
-                                    ).withOpacity(0.1),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: const Icon(
-                                    Icons.person_outline,
-                                    color: Color(0xFF1F6FEB),
-                                  ),
-                                ),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                  borderSide: BorderSide.none,
-                                ),
-                                filled: true,
-                                fillColor: Colors.transparent,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          Container(
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(12),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.05),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
-                            ),
-                            child: TextField(
-                              controller: _occupationController,
-                              decoration: InputDecoration(
-                                labelText: 'Ocupación',
-                                prefixIcon: Container(
-                                  margin: const EdgeInsets.all(8),
-                                  decoration: BoxDecoration(
-                                    color: const Color(
-                                      0xFF1F6FEB,
-                                    ).withOpacity(0.1),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: const Icon(
-                                    Icons.work_outline,
-                                    color: Color(0xFF1F6FEB),
-                                  ),
-                                ),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                  borderSide: BorderSide.none,
-                                ),
-                                filled: true,
-                                fillColor: Colors.transparent,
-                              ),
-                            ),
-                          ),
-                          const Spacer(),
-                          Container(
-                            width: double.infinity,
-                            height: 56,
-                            decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [Color(0xFF1F6FEB), Color(0xFF0A74FF)],
-                              ),
-                              borderRadius: BorderRadius.circular(12),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: const Color(
-                                    0xFF1F6FEB,
-                                  ).withOpacity(0.4),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            child: ElevatedButton.icon(
-                              onPressed: () {
-                                Navigator.pushReplacementNamed(
-                                  context,
-                                  '/menu',
-                                  arguments: {
-                                    'name': _nameController.text.trim(),
-                                    'occupation': _occupationController.text
-                                        .trim(),
-                                  },
-                                );
-                              },
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.transparent,
-                                shadowColor: Colors.transparent,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                              ),
-                              icon: const Icon(
-                                Icons.check_circle_outline,
-                                color: Colors.white,
-                              ),
-                              label: const Text(
-                                'Continuar',
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                child: const Icon(
+                  CupertinoIcons.person_add_solid,
+                  color: CupertinoColors.white,
+                  size: 40,
+                ),
+              ),
+            ),
+            const SizedBox(height: 32),
+            CupertinoListSection.insetGrouped(
+              header: const Text('INFORMACIÓN PERSONAL'),
+              children: [
+                CupertinoListTile(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
+                  leading: const Icon(
+                    CupertinoIcons.person_circle,
+                    color: CupertinoColors.systemBlue,
+                  ),
+                  title: CupertinoTextField(
+                    controller: _nameController,
+                    placeholder: 'Nombre',
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    decoration: null,
+                  ),
+                ),
+                CupertinoListTile(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
+                  leading: const Icon(
+                    CupertinoIcons.briefcase_fill,
+                    color: CupertinoColors.systemBlue,
+                  ),
+                  title: CupertinoTextField(
+                    controller: _occupationController,
+                    placeholder: 'Ocupación',
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    decoration: null,
                   ),
                 ),
               ],
             ),
-          ),
+            const SizedBox(height: 32),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: CupertinoButton.filled(
+                borderRadius: BorderRadius.circular(12),
+                onPressed: () {
+                  Navigator.pushReplacementNamed(
+                    context,
+                    '/menu',
+                    arguments: {
+                      'name': _nameController.text.trim(),
+                      'occupation': _occupationController.text.trim(),
+                    },
+                  );
+                },
+                child: const Text(
+                  'Continuar',
+                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -568,214 +326,115 @@ class _MenuScreenState extends State<MenuScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFFF7F9FC), Color(0xFFE8F2FF), Color(0xFFF0F6FF)],
-          ),
+    return CupertinoPageScaffold(
+      navigationBar: CupertinoNavigationBar(
+        backgroundColor: CupertinoColors.systemBackground,
+        border: null,
+        leading: CupertinoNavigationBarBackButton(
+          onPressed: () => Navigator.pop(context),
         ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              children: [
-                Row(
+        middle: const Text('MENÚ'),
+      ),
+      child: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(16.0),
+          children: [
+            if (_name != null || _occupation != null) ...[
+              const SizedBox(height: 8),
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: const BoxDecoration(
+                  color: CupertinoColors.systemBackground,
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                ),
+                child: Row(
                   children: [
                     Container(
+                      width: 50,
+                      height: 50,
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.8),
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
+                        color: CupertinoColors.systemBlue,
+                        borderRadius: BorderRadius.circular(25),
                       ),
-                      child: IconButton(
-                        icon: const Icon(
-                          Icons.arrow_back,
-                          color: Color(0xFF12263A),
+                      child: Center(
+                        child: Text(
+                          _name != null && _name!.isNotEmpty
+                              ? _name![0].toUpperCase()
+                              : '?',
+                          style: const TextStyle(
+                            color: CupertinoColors.white,
+                            fontSize: 24,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
-                        onPressed: () => Navigator.pop(context),
                       ),
                     ),
                     const SizedBox(width: 16),
-                    const Text(
-                      'MENÚ',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF12263A),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            _name ?? '',
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            _occupation ?? '',
+                            style: const TextStyle(
+                              fontSize: 15,
+                              color: CupertinoColors.secondaryLabel,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 20),
-                if (_name != null || _occupation != null) ...[
-                  Card(
-                    elevation: 8,
-                    shadowColor: Colors.black26,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
-                        gradient: const LinearGradient(
-                          colors: [Colors.white, Color(0xFFFAFBFC)],
-                        ),
-                      ),
-                      padding: const EdgeInsets.all(20),
-                      child: Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [Color(0xFF1F6FEB), Color(0xFF0A74FF)],
-                              ),
-                              borderRadius: BorderRadius.circular(12),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: const Color(
-                                    0xFF1F6FEB,
-                                  ).withOpacity(0.3),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
-                            ),
-                            child: Text(
-                              _name != null && _name!.isNotEmpty
-                                  ? _name![0].toUpperCase()
-                                  : '',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 20,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 16),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                _name ?? '',
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w600,
-                                  color: Color(0xFF12263A),
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                _occupation ?? '',
-                                style: const TextStyle(color: Colors.black54),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
+              ),
+              const SizedBox(height: 24),
+            ] else
+              const SizedBox(height: 24),
+            CupertinoListSection.insetGrouped(
+              header: const Text('OPCIONES'),
+              children: [
+                CupertinoListTile(
+                  leading: const Icon(
+                    CupertinoIcons.home,
+                    color: CupertinoColors.systemBlue,
                   ),
-                  const SizedBox(height: 20),
-                ],
-                Expanded(
-                  child: Card(
-                    elevation: 12,
-                    shadowColor: Colors.black26,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        gradient: const LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [Colors.white, Color(0xFFFAFBFC)],
-                        ),
-                      ),
-                      padding: const EdgeInsets.all(20),
-                      child: Column(
-                        children: [
-                          _buildMenuOption(
-                            context,
-                            Icons.home_outlined,
-                            'Home',
-                            'Ver listas de tareas',
-                            () => Navigator.pushNamed(context, '/home'),
-                          ),
-                          const SizedBox(height: 16),
-                          _buildMenuOption(
-                            context,
-                            Icons.person_outline,
-                            'Profile',
-                            'Gestionar perfil',
-                            () => Navigator.pushNamed(context, '/register'),
-                          ),
-                          const SizedBox(height: 16),
-                          _buildMenuOption(
-                            context,
-                            Icons.list_alt,
-                            'Tareas',
-                            'Administrar tareas',
-                            () => Navigator.pushNamed(context, '/tasks'),
-                          ),
-                        ],
-                      ),
-                    ),
+                  title: const Text('Home'),
+                  subtitle: const Text('Ver listas de tareas'),
+                  trailing: const CupertinoListTileChevron(),
+                  onTap: () => Navigator.pushNamed(context, '/home'),
+                ),
+                CupertinoListTile(
+                  leading: const Icon(
+                    CupertinoIcons.person_circle,
+                    color: CupertinoColors.systemBlue,
                   ),
+                  title: const Text('Profile'),
+                  subtitle: const Text('Gestionar perfil'),
+                  trailing: const CupertinoListTileChevron(),
+                  onTap: () => Navigator.pushNamed(context, '/register'),
+                ),
+                CupertinoListTile(
+                  leading: const Icon(
+                    CupertinoIcons.list_bullet,
+                    color: CupertinoColors.systemBlue,
+                  ),
+                  title: const Text('Tareas'),
+                  subtitle: const Text('Administrar tareas'),
+                  trailing: const CupertinoListTileChevron(),
+                  onTap: () => Navigator.pushNamed(context, '/tasks'),
                 ),
               ],
             ),
-          ),
+          ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildMenuOption(
-    BuildContext context,
-    IconData icon,
-    String title,
-    String subtitle,
-    VoidCallback onTap,
-  ) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: ListTile(
-        onTap: onTap,
-        leading: Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: const Color(0xFF1F6FEB).withOpacity(0.1),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Icon(icon, color: const Color(0xFF1F6FEB)),
-        ),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
-        subtitle: Text(
-          subtitle,
-          style: const TextStyle(color: Colors.black54, fontSize: 12),
-        ),
-        trailing: const Icon(Icons.chevron_right, color: Colors.black38),
       ),
     );
   }
@@ -829,226 +488,207 @@ class _TasksScreenState extends State<TasksScreen> {
     return _tasks.where((t) => t['priority'] == _filter).toList();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFFF7F9FC), Color(0xFFE8F2FF), Color(0xFFF0F6FF)],
-          ),
+  void _showFilterPicker(BuildContext context) {
+    showCupertinoModalPopup<void>(
+      context: context,
+      builder: (BuildContext context) => Container(
+        height: 250,
+        padding: const EdgeInsets.only(top: 6.0),
+        margin: EdgeInsets.only(
+          bottom: MediaQuery.of(context).viewInsets.bottom,
         ),
+        color: CupertinoColors.systemBackground.resolveFrom(context),
         child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              children: [
-                Row(
+          top: false,
+          child: Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.8),
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: IconButton(
-                        icon: const Icon(
-                          Icons.arrow_back,
-                          color: Color(0xFF12263A),
-                        ),
-                        onPressed: () => Navigator.pop(context),
-                      ),
+                    CupertinoButton(
+                      child: const Text('Cancelar'),
+                      onPressed: () => Navigator.pop(context),
                     ),
-                    const SizedBox(width: 16),
-                    const Expanded(
-                      child: Text(
-                        'Registro de Tareas',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w700,
-                          color: Color(0xFF12263A),
-                        ),
-                      ),
-                    ),
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.8),
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: IconButton(
-                        onPressed: () {},
-                        icon: const Icon(
-                          Icons.filter_list,
-                          color: Color(0xFF1F6FEB),
-                        ),
-                      ),
+                    CupertinoButton(
+                      child: const Text('Listo'),
+                      onPressed: () => Navigator.pop(context),
                     ),
                   ],
                 ),
-                const SizedBox(height: 20),
-                Card(
-                  elevation: 8,
-                  shadowColor: Colors.black26,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
+              ),
+              Expanded(
+                child: CupertinoPicker(
+                  magnification: 1.22,
+                  squeeze: 1.2,
+                  useMagnifier: true,
+                  itemExtent: 32.0,
+                  onSelectedItemChanged: (index) {
+                    setState(() {
+                      _filter = ['Normal', 'Alta', 'Baja'][index];
+                    });
+                  },
+                  children: const [
+                    Center(child: Text('Normal')),
+                    Center(child: Text('Alta')),
+                    Center(child: Text('Baja')),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return CupertinoPageScaffold(
+      navigationBar: CupertinoNavigationBar(
+        backgroundColor: CupertinoColors.systemBackground,
+        border: null,
+        leading: CupertinoNavigationBarBackButton(
+          onPressed: () => Navigator.pop(context),
+        ),
+        middle: const Text('Registro de Tareas'),
+        trailing: CupertinoButton(
+          padding: EdgeInsets.zero,
+          onPressed: () => _showFilterPicker(context),
+          child: const Icon(
+            CupertinoIcons.slider_horizontal_3,
+            color: CupertinoColors.activeBlue,
+          ),
+        ),
+      ),
+      child: SafeArea(
+        child: Column(
+          children: [
+            Container(
+              margin: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(16),
+              decoration: const BoxDecoration(
+                color: CupertinoColors.systemBackground,
+                borderRadius: BorderRadius.all(Radius.circular(12)),
+              ),
+              child: Row(
+                children: [
+                  const Icon(
+                    CupertinoIcons.line_horizontal_3_decrease,
+                    color: CupertinoColors.systemBlue,
+                    size: 20,
                   ),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      gradient: const LinearGradient(
-                        colors: [Colors.white, Color(0xFFFAFBFC)],
+                  const SizedBox(width: 12),
+                  const Text(
+                    'Filtrar por:',
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+                  ),
+                  const Spacer(),
+                  GestureDetector(
+                    onTap: () => _showFilterPicker(context),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
                       ),
-                    ),
-                    padding: const EdgeInsets.all(16),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.tune, color: Color(0xFF1F6FEB)),
-                        const SizedBox(width: 12),
-                        const Text(
-                          'Filtrar por:',
-                          style: TextStyle(fontWeight: FontWeight.w600),
-                        ),
-                        const Spacer(),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF1F6FEB).withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: DropdownButtonHideUnderline(
-                            child: DropdownButton<String>(
-                              value: _filter,
-                              items: const [
-                                DropdownMenuItem(
-                                  value: 'Normal',
-                                  child: Text('Normal'),
-                                ),
-                                DropdownMenuItem(
-                                  value: 'Alta',
-                                  child: Text('Alta'),
-                                ),
-                                DropdownMenuItem(
-                                  value: 'Baja',
-                                  child: Text('Baja'),
-                                ),
-                              ],
-                              onChanged: (v) =>
-                                  setState(() => _filter = v ?? 'Normal'),
+                      decoration: BoxDecoration(
+                        color: CupertinoColors.systemBlue.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Row(
+                        children: [
+                          Text(
+                            _filter,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w600,
+                              color: CupertinoColors.activeBlue,
+                              fontSize: 15,
                             ),
                           ),
+                          const SizedBox(width: 4),
+                          const Icon(
+                            CupertinoIcons.chevron_down,
+                            size: 14,
+                            color: CupertinoColors.activeBlue,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: ListView.builder(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                itemCount: _filteredTasks.length,
+                itemBuilder: (context, index) {
+                  final task = _filteredTasks[index];
+                  final priority = task['priority'] ?? '';
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    decoration: BoxDecoration(
+                      color: CupertinoColors.white,
+                      borderRadius: const BorderRadius.all(Radius.circular(12)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: CupertinoColors.systemGrey.withOpacity(0.1),
+                          blurRadius: 4,
+                          offset: const Offset(0, 1),
                         ),
                       ],
                     ),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Expanded(
-                  child: ListView.builder(
-                    itemCount: _filteredTasks.length,
-                    itemBuilder: (context, index) {
-                      final task = _filteredTasks[index];
-                      final priority = task['priority'] ?? '';
-                      return Card(
-                        elevation: 6,
-                        shadowColor: Colors.black12,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                    child: CupertinoListTile(
+                      padding: const EdgeInsets.all(16),
+                      leading: Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: CupertinoColors.systemBlue,
+                          borderRadius: BorderRadius.circular(8),
                         ),
-                        margin: const EdgeInsets.only(bottom: 12),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(16),
-                            gradient: const LinearGradient(
-                              colors: [Colors.white, Color(0xFFFAFBFC)],
-                            ),
-                          ),
-                          child: ListTile(
-                            contentPadding: const EdgeInsets.all(16),
-                            leading: Container(
-                              padding: const EdgeInsets.all(8),
-                              decoration: BoxDecoration(
-                                gradient: const LinearGradient(
-                                  colors: [
-                                    Color(0xFF1F6FEB),
-                                    Color(0xFF0A74FF),
-                                  ],
-                                ),
-                                borderRadius: BorderRadius.circular(12),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: const Color(
-                                      0xFF1F6FEB,
-                                    ).withOpacity(0.3),
-                                    blurRadius: 8,
-                                    offset: const Offset(0, 2),
-                                  ),
-                                ],
-                              ),
-                              child: const Icon(
-                                Icons.description_outlined,
-                                color: Colors.white,
-                                size: 20,
-                              ),
-                            ),
-                            title: Text(
-                              task['title'] ?? '',
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w600,
-                                fontSize: 16,
-                              ),
-                            ),
-                            trailing: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 6,
-                              ),
-                              decoration: BoxDecoration(
-                                color: priority == 'Alta'
-                                    ? Colors.red.shade50
-                                    : Colors.grey.shade50,
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: priority == 'Alta'
-                                      ? Colors.redAccent
-                                      : Colors.grey.shade300,
-                                ),
-                              ),
-                              child: Text(
-                                priority,
-                                style: TextStyle(
-                                  color: priority == 'Alta'
-                                      ? Colors.redAccent
-                                      : Colors.black54,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 12,
-                                ),
-                              ),
-                            ),
-                            onTap: () {},
+                        child: const Icon(
+                          CupertinoIcons.doc_text_fill,
+                          color: CupertinoColors.white,
+                          size: 20,
+                        ),
+                      ),
+                      title: Text(
+                        task['title'] ?? '',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                        ),
+                      ),
+                      trailing: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: priority == 'Alta'
+                              ? CupertinoColors.systemRed.withOpacity(0.15)
+                              : CupertinoColors.systemGrey5,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          priority,
+                          style: TextStyle(
+                            color: priority == 'Alta'
+                                ? CupertinoColors.systemRed
+                                : CupertinoColors.secondaryLabel,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 13,
                           ),
                         ),
-                      );
-                    },
-                  ),
-                ),
-              ],
+                      ),
+                      onTap: () {},
+                    ),
+                  );
+                },
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );
@@ -1060,59 +700,22 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFFF7F9FC), Color(0xFFE8F2FF), Color(0xFFF0F6FF)],
-          ),
+    return CupertinoPageScaffold(
+      navigationBar: CupertinoNavigationBar(
+        backgroundColor: CupertinoColors.white,
+        border: const Border(
+          bottom: BorderSide(color: Color(0xFFD1D1D6), width: 0.5),
         ),
-        child: SafeArea(
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Row(
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.8),
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: IconButton(
-                        icon: const Icon(
-                          Icons.arrow_back,
-                          color: Color(0xFF12263A),
-                        ),
-                        onPressed: () => Navigator.pop(context),
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    const Text(
-                      'Home',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF12263A),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const Expanded(child: ListsWithCards()),
-            ],
-          ),
+        leading: CupertinoNavigationBarBackButton(
+          color: CupertinoColors.activeBlue,
+          onPressed: () => Navigator.pop(context),
+        ),
+        middle: const Text(
+          'Home',
+          style: TextStyle(color: CupertinoColors.black),
         ),
       ),
+      child: const SafeArea(child: ListsWithCards()),
     );
   }
 }
@@ -1125,8 +728,8 @@ class ListsWithCards extends StatelessWidget {
     final List<Map<String, dynamic>> listsData = [
       {
         'title': 'Universidad',
-        'icon': Icons.school,
-        'color': Colors.blue,
+        'icon': CupertinoIcons.book_fill,
+        'color': CupertinoColors.systemBlue,
         'tasks': [
           'Proyecto Final Universidad',
           'Estudiar para Examen',
@@ -1135,8 +738,8 @@ class ListsWithCards extends StatelessWidget {
       },
       {
         'title': 'Trabajo',
-        'icon': Icons.work,
-        'color': Colors.green,
+        'icon': CupertinoIcons.briefcase_fill,
+        'color': CupertinoColors.systemGreen,
         'tasks': [
           'Reunión con Cliente',
           'Presentación Empresa',
@@ -1145,8 +748,8 @@ class ListsWithCards extends StatelessWidget {
       },
       {
         'title': 'Personal',
-        'icon': Icons.person,
-        'color': Colors.red,
+        'icon': CupertinoIcons.person_fill,
+        'color': CupertinoColors.systemPurple,
         'tasks': [
           'Organizar Escritorio',
           'Leer Documentación',
@@ -1157,10 +760,10 @@ class ListsWithCards extends StatelessWidget {
     ];
 
     return ListView.builder(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+      padding: const EdgeInsets.all(16.0),
       itemCount: listsData.length,
       itemBuilder: (context, index) {
-        return CardList(listData: listsData[index], listIndex: index);
+        return CardList(listData: listsData[index]);
       },
     );
   }
@@ -1168,125 +771,110 @@ class ListsWithCards extends StatelessWidget {
 
 class CardList extends StatelessWidget {
   final Map<String, dynamic> listData;
-  final int listIndex;
 
-  const CardList({required this.listData, required this.listIndex, super.key});
+  const CardList({required this.listData, super.key});
 
   @override
   Widget build(BuildContext context) {
-    final colors = [
-      [const Color(0xFF1F6FEB), const Color(0xFF0A74FF)],
-      [const Color(0xFF059669), const Color(0xFF10B981)],
-      [const Color(0xFFDC2626), const Color(0xFFEF4444)],
-    ];
-
     final tasks = listData['tasks'] as List<String>;
     final title = listData['title'] as String;
     final icon = listData['icon'] as IconData;
+    final color = listData['color'] as Color;
 
-    return Card(
-      elevation: 8,
-      shadowColor: Colors.black26,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+    return Container(
       margin: const EdgeInsets.only(bottom: 16.0),
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          gradient: const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Colors.white, Color(0xFFFAFBFC)],
+      decoration: BoxDecoration(
+        color: CupertinoColors.white,
+        borderRadius: const BorderRadius.all(Radius.circular(12)),
+        boxShadow: [
+          BoxShadow(
+            color: CupertinoColors.systemGrey.withOpacity(0.15),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
           ),
-        ),
-        child: Column(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: colors[listIndex % colors.length],
-                ),
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(16),
-                  topRight: Radius.circular(16),
-                ),
-              ),
-              child: Row(
-                children: [
-                  Icon(icon, color: Colors.white, size: 24),
-                  const SizedBox(width: 12),
-                  Text(
-                    'Lista: $title',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const Spacer(),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      '${tasks.length}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ),
-                ],
+        ],
+      ),
+      child: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(12),
+                topRight: Radius.circular(12),
               ),
             ),
-            ListView.builder(
-              itemCount: tasks.length,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemBuilder: (context, index) {
-                return Container(
-                  margin: const EdgeInsets.symmetric(
+            child: Row(
+              children: [
+                Icon(icon, color: CupertinoColors.white, size: 24),
+                const SizedBox(width: 12),
+                Text(
+                  'Lista: $title',
+                  style: const TextStyle(
+                    color: CupertinoColors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const Spacer(),
+                Container(
+                  padding: const EdgeInsets.symmetric(
                     horizontal: 8,
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: CupertinoColors.white.withOpacity(0.25),
                     borderRadius: BorderRadius.circular(8),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
-                        blurRadius: 4,
-                        offset: const Offset(0, 1),
-                      ),
-                    ],
                   ),
-                  child: ListTile(
-                    dense: true,
-                    leading: Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: colors[listIndex % colors.length][0],
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                    ),
-                    title: Text(
-                      tasks[index],
-                      style: const TextStyle(fontSize: 14),
+                  child: Text(
+                    '${tasks.length}',
+                    style: const TextStyle(
+                      color: CupertinoColors.white,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
                     ),
                   ),
-                );
-              },
+                ),
+              ],
             ),
-            const SizedBox(height: 8),
-          ],
-        ),
+          ),
+          ListView.separated(
+            padding: const EdgeInsets.all(8),
+            itemCount: tasks.length,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            separatorBuilder: (context, index) => const SizedBox(height: 4),
+            itemBuilder: (context, index) {
+              return Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF2F2F7),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 6,
+                      height: 6,
+                      decoration: BoxDecoration(
+                        color: color,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        tasks[index],
+                        style: const TextStyle(fontSize: 15),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ],
       ),
     );
   }
